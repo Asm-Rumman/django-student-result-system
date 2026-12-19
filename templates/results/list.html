@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Students</title></head>
+<body>
+  <h1>Students</h1>
+  <ul>
+    {% for s in students %}
+      <li><a href="{% url 'results:sheet' s.roll %}">{{ s.roll }} - {{ s.name }}</a></li>
+    {% empty %}
+      <li>No students yet. Add some in the admin.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
