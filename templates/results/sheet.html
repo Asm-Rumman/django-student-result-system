@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>Result sheet - {{ student.name }}</title>
+  <style>
+    table { border-collapse: collapse; } th, td { border: 1px solid #999; padding: 4px 10px; }
+    @media print { a, button { display: none; } }
+  </style>
+</head>
+<body>
+  <a href="{% url 'results:list' %}">&larr; Students</a>
+  <h1>Result sheet</h1>
+  <p><strong>{{ student.name }}</strong> (Roll {{ student.roll }})</p>
+  <table>
+    <tr><th>Code</th><th>Subject</th><th>Credit</th><th>Marks</th><th>Grade</th><th>Point</th></tr>
+    {% for m in marks %}
+      <tr><td>{{ m.subject.code }}</td><td>{{ m.subject.title }}</td><td>{{ m.subject.credit }}</td>
+          <td>{{ m.marks }}</td><td>{{ m.letter }}</td><td>{{ m.point }}</td></tr>
+    {% endfor %}
+  </table>
+  <p>GPA: <strong>{{ gpa }}</strong> &mdash; {% if passed %}Passed{% else %}Failed{% endif %}</p>
+  <button onclick="window.print()">Print</button>
+</body>
+</html>
